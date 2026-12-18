@@ -40,3 +40,38 @@ npm install
 npx expo start
 
 # 3. Abra no aplicativo Expo Go (Android/iOS) ou em um emulador configurado.
+```
+
+## Login gov.br
+
+Configure as variáveis públicas do aplicativo antes de iniciar:
+
+```bash
+EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:8080/api/v1
+EXPO_PUBLIC_GOVBR_CLIENT_ID=<client_id_cadastrado>
+EXPO_PUBLIC_GOVBR_AUTHORIZATION_ENDPOINT=https://sso.staging.acesso.gov.br/authorize
+```
+
+Cadastre exatamente `familianaval://auth/callback` no provedor. O esquema está definido em `app.json`.
+PKCE, `state` e `nonce` são gerados no aplicativo e mantidos temporariamente no `expo-secure-store`.
+A troca do código ocorre exclusivamente no backend.
+
+Configure no backend:
+
+```bash
+GOVBR_CLIENT_ID=<client_id>
+GOVBR_CLIENT_SECRET=<client_secret>
+GOVBR_REDIRECT_URI=familianaval://auth/callback
+GOVBR_TOKEN_URI=<endpoint oficial /token>
+GOVBR_JWK_SET_URI=<JWKS oficial>
+GOVBR_ISSUER=<issuer oficial>
+GOVBR_AUDIENCE=<audience oficial, se diferente do client_id>
+```
+
+Endpoints implementados:
+
+```text
+POST /api/v1/auth/govbr/callback
+POST /api/v1/auth/logout
+GET  /api/v1/usuario/logado
+```
